@@ -97,8 +97,18 @@ export default async function SaintPage({
         </Link>
 
         <div className="flex items-center gap-5 mt-6">
-          <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-2 border-gold-500/60 bg-ink-800 font-display text-2xl text-gold-300">
-            {initials(saint.name)}
+          <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-gold-500/60 bg-ink-800 font-display text-2xl text-gold-300">
+            {saint.image_url ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={saint.image_url}
+                alt={`Representação de ${saint.name}`}
+                className="h-full w-full object-cover"
+                loading="lazy"
+              />
+            ) : (
+              initials(saint.name)
+            )}
           </div>
           <div>
             <h1 className="font-display text-3xl sm:text-4xl tracking-[0.05em] text-gold-200">
