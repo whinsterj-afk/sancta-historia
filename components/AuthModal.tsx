@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabaseBrowserClient";
+import Dialog from "./Dialog";
 
 type Mode = "sign-in" | "sign-up";
 
@@ -84,17 +85,7 @@ export default function AuthModal({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <div
-      className="pointer-events-auto fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
-      onClick={onClose}
-    >
-      <div
-        className="panel-glass border rounded-xl max-w-sm w-full p-6"
-        onClick={(event) => event.stopPropagation()}
-      >
-        <h2 className="font-display text-lg tracking-[0.1em] text-gold-200 mb-2">
-          {mode === "sign-in" ? "ENTRAR" : "CRIAR CONTA"}
-        </h2>
+    <Dialog onClose={onClose} title={mode === "sign-in" ? "ENTRAR" : "CRIAR CONTA"}>
         <p className="text-sm text-parchment-dim mb-5 leading-relaxed">
           Entre para escolher seu santo de devoção e contar como devoto dele.
         </p>
@@ -185,7 +176,6 @@ export default function AuthModal({ onClose }: { onClose: () => void }) {
         >
           FECHAR
         </button>
-      </div>
-    </div>
+    </Dialog>
   );
 }
