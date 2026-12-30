@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { createSupabaseBrowserClient } from "@/lib/supabaseBrowserClient";
 import { normalizeSearchTerm } from "@/lib/searchText";
+import Dialog from "./Dialog";
 
 interface SaintOption {
   id: number;
@@ -250,18 +251,11 @@ export default function ProfileModal({
   }
 
   return (
-    <div
-      className="pointer-events-auto fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
-      onClick={onClose}
+    <Dialog
+      onClose={onClose}
+      title="MEU PERFIL"
+      panelClassName="panel-glass thin-scroll border rounded-xl max-w-md w-full max-h-[85vh] overflow-y-auto p-6"
     >
-      <div
-        className="panel-glass thin-scroll border rounded-xl max-w-md w-full max-h-[85vh] overflow-y-auto p-6"
-        onClick={(event) => event.stopPropagation()}
-      >
-        <h2 className="font-display text-lg tracking-[0.1em] text-gold-200 mb-4">
-          MEU PERFIL
-        </h2>
-
         {loading ? (
           <p className="text-sm text-parchment-dim">Carregando…</p>
         ) : (
@@ -496,7 +490,6 @@ export default function ProfileModal({
             </div>
           </div>
         )}
-      </div>
-    </div>
+    </Dialog>
   );
 }
