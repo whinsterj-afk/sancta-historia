@@ -198,15 +198,43 @@ export default function ProfileModal({
     event.target.value = "";
     if (!file) return;
 
+    // Validação de tamanho e tipo antes do envio. O limite real é imposto
+    // pelo próprio bucket no Supabase (ver migração
+    // 20261230130000_restrict_avatar_bucket.sql); esta checagem só dá um
+    // retorno melhor ao usuário e evita uma ida desnecessária ao servidor.
+    const MAX_AVATAR_BYTES = 2 * 1024 * 1024; // 2 MB
+    const EXTENSION_BY_MIME: Record<string, string> = {
+      "image/jpeg": "jpg",
+      "image/png": "png",
+      "image/webp": "webp",
+    };
+
+    if (!EXTENSION_BY_MIME[file.type]) {
+      setError("Use uma imagem JPG, PNG ou WebP.");
+      return;
+    }
+
+    if (file.size > MAX_AVATAR_BYTES) {
+      setError("A foto deve ter no máximo 2 MB.");
+      return;
+    }
+
     setUploadingAvatar(true);
     setError(null);
 
-    const extension = file.name.split(".").pop() || "jpg";
+    // Extensão derivada do tipo MIME, não do nome do arquivo: o bucket é
+    // público, então um nome como "foto.svg" ou "foto.html" não deve
+    // determinar como o arquivo é servido.
+    const extension = EXTENSION_BY_MIME[file.type];
     const path = `${user.id}/avatar.${extension}`;
 
     const { error: uploadError } = await supabase.storage
       .from("avatars")
-      .upload(path, file, { upsert: true, cacheControl: "3600" });
+      .upload(path, file, {
+        upsert: true,
+        cacheControl: "3600",
+        contentType: file.type,
+      });
 
     if (uploadError) {
       setError("Não foi possível enviar a foto.");
@@ -289,7 +317,7 @@ export default function ProfileModal({
               <input
                 ref={fileInputRef}
                 type="file"
-                accept="image/*"
+                accept="image/jpeg,image/png,image/webp"
                 className="hidden"
                 onChange={handleAvatarChange}
               />
