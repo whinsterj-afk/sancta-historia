@@ -258,8 +258,20 @@ existem no schema atual; o texto abaixo os substitui.
   circunscrição e têm `location_accuracy = 'approximate'`. Datas de
   elevação só foram publicadas quando confirmadas por ato da Santa Sé;
   nos demais registros o cadastro representa o estado atual e não deve
-  ser interpretado como uma reconstrução histórica completa. A
-  migração `20260726231015_fix_ecclesiastical_zoom_threshold.sql`
+  ser interpretado como uma reconstrução histórica completa. Por isso, a
+  migração `20261230140000_eccl_historical_validity.sql` define na RPC
+  `ecclesiastical_points_in_view` como uma circunscrição sem
+  `erected_year` confirmado aparece na linha do tempo: a Santa Sé
+  (`canonical_type = 'holy_see'`) aparece em qualquer ano, pois antecede
+  os registros; as demais sem data são tratadas como contemporâneas e só
+  aparecem a partir do ano-piso `1900` — nunca em anos históricos, para
+  não sugerir que arquidioceses modernas existiam na Igreja apostólica ou
+  medieval (HIST-01 da auditoria do Codex). Quem tem `erected_year`
+  confirmado aparece a partir desse ano. Para "promover" uma
+  circunscrição a datação histórica real, basta preencher `erected_year`
+  com fonte — a RPC não precisa mudar. Ao alterar o ano-piso ou essa
+  lógica, atualize este parágrafo e a migração juntos. A migração
+  `20260726231015_fix_ecclesiastical_zoom_threshold.sql`
   garante que os limiares decimais de zoom sejam inclusivos, e
   `20260726231906_promote_patriarchate_zoom.sql` mantém patriarcados no
   mesmo nível visual das estruturas metropolitanas.
