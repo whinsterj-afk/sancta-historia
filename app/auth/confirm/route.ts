@@ -16,12 +16,27 @@ export async function GET(request: NextRequest) {
   // (o Supabase preenche {{ .RedirectTo }} com o valor exato passado em
   // emailRedirectTo no signUp, que aqui é a origem inteira). Tratar os
   // dois casos evita colar uma URL absoluta dentro do pathname de outra.
+  //
+  // Segurança (open redirect): só confiamos numa URL absoluta se ela for da
+  // MESMA origem do pedido. Uma URL absoluta externa (ex.: um `next`
+  // adulterado apontando para outro domínio) é descartada e vira redirect
+  // para "/", para que o link de confirmação não possa ser usado para
+  // enviar o usuário autenticado a um site de terceiros.
   function resolveRedirect(target: string) {
+    const origin = request.nextUrl.origin;
     try {
-      return new URL(target);
+      const parsed = new URL(target, origin);
+      if (parsed.origin === origin) {
+        return parsed;
+      }
+      // Origem diferente: ignora o destino e volta para a home.
+      const fallback = request.nextUrl.clone();
+      fallback.pathname = "/";
+      fallback.search = "";
+      return fallback;
     } catch {
       const url = request.nextUrl.clone();
-      url.pathname = target;
+      url.pathname = target.startsWith("/") ? target : "/";
       url.search = "";
       return url;
     }
