@@ -460,11 +460,6 @@ a:focus-visible {
   transform: scale(1.06);
 }
 
-.favorite-button[aria-pressed="true"] {
-  color: #9a6c17;
-  filter: drop-shadow(0 0 5px rgba(201, 169, 97, 0.35));
-}
-
 .map-context-panel {
   position: relative;
   height: 100%;

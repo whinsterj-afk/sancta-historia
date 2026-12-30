@@ -21,19 +21,6 @@ export function SearchIcon({ className }: IconProps) {
   );
 }
 
-export function BookmarkIcon({ className, filled }: IconProps & { filled?: boolean }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} strokeWidth={1.5}>
-      <path
-        className={base}
-        fill={filled ? "currentColor" : "none"}
-        strokeLinejoin="round"
-        d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4-7 4V4.5a1 1 0 0 1 1-1Z"
-      />
-    </svg>
-  );
-}
-
 export function UserIcon({ className }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" className={className} strokeWidth={1.5}>

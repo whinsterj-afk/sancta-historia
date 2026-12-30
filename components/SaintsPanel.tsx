@@ -1,8 +1,7 @@
 "use client";
 
 import { formatLifeSpan } from "@/lib/historicalYear";
-import { useState } from "react";
-import { BookmarkIcon, MedalIcon } from "./icons";
+import { MedalIcon } from "./icons";
 
 export interface SaintSummary {
   id: number;
@@ -33,17 +32,6 @@ export default function SaintsPanel({
   onSelect?: (saint: SaintSummary) => void;
   onPreview?: (saintId: number | null) => void;
 }) {
-  const [saved, setSaved] = useState<Set<number>>(new Set());
-
-  function toggleSaved(id: number) {
-    setSaved((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  }
-
   return (
     <aside className="historical-panel saints-panel">
       <div className="flex items-center gap-2 px-4 pt-4 pb-3 border-b gold-hairline">
@@ -78,24 +66,13 @@ export default function SaintsPanel({
               {initials(saint.name)}
             </button>
             <div className="min-w-0 flex-1">
-              <div className="flex items-start justify-between gap-2">
-                <button
-                  type="button"
-                  className="saint-name-button font-semibold text-parchment hover:text-gold-300 transition leading-snug"
-                  onClick={() => onSelect?.(saint)}
-                >
-                  {saint.name}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => toggleSaved(saint.id)}
-                  aria-label={saved.has(saint.id) ? "Remover dos favoritos" : "Adicionar aos favoritos"}
-                  aria-pressed={saved.has(saint.id)}
-                  className="favorite-button text-gold-400 hover:text-gold-200 transition shrink-0"
-                >
-                  <BookmarkIcon className="h-4 w-4" filled={saved.has(saint.id)} />
-                </button>
-              </div>
+              <button
+                type="button"
+                className="saint-name-button font-semibold text-parchment hover:text-gold-300 transition leading-snug text-left"
+                onClick={() => onSelect?.(saint)}
+              >
+                {saint.name}
+              </button>
               <p className="text-xs text-gold-400 mt-0.5">
                 {formatLifeSpan(saint.birth_year, saint.death_year)}
               </p>
